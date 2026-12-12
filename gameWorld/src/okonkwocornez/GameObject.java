@@ -13,13 +13,16 @@ public abstract class GameObject implements Observer {
 	private int y;
 	private int velocity;
 	private int direction;
+	
+	private boolean isHighlighted;
+	private boolean isMoving;
 
 	//EACH GAME OBJECT CAN HAVE A COLLECTION OF IMAGES
 	protected List<Icon> imageList;
 	protected int currentImage; 
 
 	/**
-	 * Explicit constructor - Instantiate the game object with an {@code x} and a {@code y}
+	 * Explicit constructor | Instantiate the game object with an {@code x} and a {@code y}
 	 * @param x
 	 * @param y
 	 */
@@ -38,6 +41,35 @@ public abstract class GameObject implements Observer {
 	public void draw(Component c, Graphics g) {
 		imageList.get(currentImage).paintIcon(c, g, x, y);
 	}
+
+	//IMPLEMENTED METHODS
+	public void observe(ObservationEvent e) {
+		if (e.getType() == "becomeHighlighted" && e.getArgs().get("gameObject") == this)
+			isHighlighted = true;
+		else if (e.getType() == "startMoving" && e.getArgs().get("gameObject") == this)
+			isMoving = true;
+		else if (e.getType() == "stopMoving" && e.getArgs().get("gameObject") == this) {
+			isMoving = false;
+			direction = Direction.NONE;
+		}
+	}
+	
+	public boolean isConnected(Subject s) {
+		return s.isConnected(this);
+	}
+
+	//ABSTRACT METHODS
+	/**
+	 * Move across Canvas {@code c}
+	 * @param c
+	 */
+	public abstract void move(Canvas c);
+
+	
+	/**
+	 * Update the image
+	 */
+	public abstract void setImage();
 
 	// SETTERS AND GETTERS
 
@@ -77,20 +109,20 @@ public abstract class GameObject implements Observer {
 		return imageList.get(currentImage);
 	}
 	
-	//IMPLEMENTED METHODS
-	public void observe(ObservationEvent e) {
-		
+	public boolean isHighlighted() {
+		return isHighlighted;
 	}
-	
-	//ABSTRACT METHODS
-	/**
-	 * Move across Canvas {@code c}
-	 * @param c
-	 */
-	public abstract void move(Canvas c);
-	/**
-	 * Update the image
-	 */
-	public abstract void setImage();
+
+	public void setHighlighted(boolean isHighlighted) {
+		this.isHighlighted = isHighlighted;
+	}
+
+	public boolean isMoving() {
+		return isMoving;
+	}
+
+	public void setMoving(boolean isMoving) {
+		this.isMoving = isMoving;
+	}
 
 }

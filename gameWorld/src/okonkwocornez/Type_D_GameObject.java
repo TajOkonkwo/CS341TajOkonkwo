@@ -6,9 +6,9 @@ import java.util.LinkedList;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 
-import observations.Subject;
+import observations.*;
 
-public class Type_D_GameObject extends GameObject implements KeyListener {
+public class Type_D_GameObject extends GameObject {
 
 	/**
 	 * Explicit constructor - Instantiate the game object with an {@code x} and a {@code y}
@@ -26,106 +26,79 @@ public class Type_D_GameObject extends GameObject implements KeyListener {
 		imageList.add(new ImageIcon("images/Type_D_Right.png"));
 
 	}
+	
+	public void observe(ObservationEvent e) {
+		// 1. Call the super method
+		super.observe(e);
+		
+		// 2. Change movement based on specific arrow
+		if (e.getType().equals("startMoving"))
+			setDirection((int) e.getArgs().get("key"));
+	}
 
 	public void move(Canvas c) {
-		Icon icon = getCurrentImage();
+		if (isMoving()) {
+			Icon icon = getCurrentImage();
 
-		int iconHeight = icon.getIconHeight();
-		int iconWidth = icon.getIconWidth();
-		int canvasHeight = (int) c.getSize().getHeight();
-		int canvasWidth = (int) c.getSize().getWidth();
+			int iconHeight = icon.getIconHeight();
+			int iconWidth = icon.getIconWidth();
+			int canvasHeight = (int) c.getSize().getHeight();
+			int canvasWidth = (int) c.getSize().getWidth();
 
-		// MOVE BLUE GAME OBJECT
-		switch (getDirection()) {
-		case Direction.UP:
-			setY(getY() - getVelocity());
-			if (getY() < 0) {
-				setY(0);
+			// MOVE BLUE GAME OBJECT
+			switch (getDirection()) {
+			case Direction.UP:
+				setY(getY() - getVelocity());
+				if (getY() < 0) {
+					setY(0);
+				}
+				break;
+			case Direction.DOWN:
+				setY(getY() + getVelocity());
+				if (getY() + iconHeight > canvasHeight) {
+					setY((int) (canvasHeight - iconHeight));
+				}
+				break;
+			case Direction.LEFT:
+				setX(getX() - getVelocity());
+				if (getX() < 0) {
+					setX(0);
+				}
+				break;
+			case Direction.RIGHT:
+				setX(getX() + getVelocity());
+				if (getX() + iconWidth > canvasWidth) {
+					setX((int) (canvasWidth - iconWidth));
+				}
+				break;
+			default:
+				break;
 			}
-			break;
-		case Direction.DOWN:
-			setY(getY() + getVelocity());
-			if (getY() + iconHeight > canvasHeight) {
-				setY((int) (canvasHeight - iconHeight));
-			}
-			break;
-		case Direction.LEFT:
-			setX(getX() + getVelocity());
-			if (getX() + iconWidth > canvasWidth) {
-				setX((int) (canvasWidth - iconWidth));
-			}
-			break;
-		case Direction.RIGHT:
-			setX(getX() - getVelocity());
-			if (getX() < 0) {
-				setX(0);
-			}
-			break;
-		default:
-			break;
 		}
-
 	}
 
 	/** SPECIFY THE IMAGE TO DISPLAY
 	 * USED FOR ANIMATION
 	 */ 
 	public void setImage() {
-		switch (getDirection()) {
-		case Direction.NONE:
-			break;
-		case Direction.UP:
-			currentImage = 0;
-			break;
-		case Direction.DOWN:
-			currentImage = 1;
-			break;
-		case Direction.LEFT:
-			currentImage = 2;
-			break;
-		case Direction.RIGHT:
-			currentImage = 3;
-			break;
+		if (isMoving()) {
+			switch (getDirection()) {
+			case Direction.NONE:
+				break;
+			case Direction.UP:
+				currentImage = 0;
+				break;
+			case Direction.DOWN:
+				currentImage = 1;
+				break;
+			case Direction.RIGHT:
+				currentImage = 2;
+				break;
+			case Direction.LEFT:
+				currentImage = 3;
+				break;
+			}
 		}
-	}
-
-	/**
-	 * Handle the typing of a key
-	 */
-	public void keyTyped(KeyEvent e) {
-	}
-
-	/**
-	 * Handle the release of a key
-	 */
-	public void keyReleased(KeyEvent e) {
-		if (e.getKeyCode() != KeyEvent.VK_TAB) {
-			setDirection(Direction.NONE);
-		}
-	}
-
-	/**
-	 * Handle the press of a key
-	 */
-	public void keyPressed(KeyEvent e) {
-		if (e.getKeyCode() == KeyEvent.VK_UP) {
-			setDirection(Direction.UP);
-		}
-		if (e.getKeyCode() == KeyEvent.VK_DOWN) {
-			setDirection(Direction.DOWN);
-		}
-		if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
-			setDirection(Direction.LEFT);
-		}
-		if (e.getKeyCode() == KeyEvent.VK_LEFT) {
-			setDirection(Direction.RIGHT);
-		}
-	}
-
-	@Override
-	public boolean isConnected(Subject s) {
-		// TODO Auto-generated method stub
-		return false;
 	}
 
 }

@@ -13,6 +13,17 @@ public class ObservationEvent {
 	private HashMap<String, Object> args;
 	
 	/**
+	 * Explicit constructor | Create an event with a {@code type} but with no arguments
+	 * @param type
+	 * @param args
+	 */
+	public ObservationEvent(String type) {
+		super();
+		this.type = type;
+		this.args = new HashMap<>();
+	}
+	
+	/**
 	 * Explicit constructor | Create an event with a {@code type} and a set of arguments {@code args}
 	 * @param type
 	 * @param args
