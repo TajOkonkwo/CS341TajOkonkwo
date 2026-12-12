@@ -49,7 +49,7 @@ public class Canvas extends JComponent implements ActionListener, KeyListener {
 	}
 	
 	/**
-	 * Adds GameObjects to the List, which are latter added to the Canvas
+	 * Adds GameObjects to the List, which are later added to the Canvas
 	 */
 	public synchronized void addGameObject(GameObject sprite) {
 		gameObjectList.add(sprite);
@@ -97,7 +97,7 @@ public class Canvas extends JComponent implements ActionListener, KeyListener {
 	      }
 	    }
 	    GameObject s = gameObjectList.get(highlighted);
-	    s.setVelocity(s.getVelocity()+1);
+	    //s.setVelocity(s.getVelocity()+1);
 	  }
 
 }

@@ -6,6 +6,8 @@ import java.util.LinkedList;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 
+import observations.Subject;
+
 public class Type_D_GameObject extends GameObject implements KeyListener {
 
 	/**
@@ -65,8 +67,9 @@ public class Type_D_GameObject extends GameObject implements KeyListener {
 
 	}
 
-	// SPECIFY THE IMAGE TO DISPLAY
-	// USED FOR ANIMATION
+	/** SPECIFY THE IMAGE TO DISPLAY
+	 * USED FOR ANIMATION
+	 */ 
 	public void setImage() {
 		switch (getDirection()) {
 		case Direction.NONE:
@@ -86,33 +89,43 @@ public class Type_D_GameObject extends GameObject implements KeyListener {
 		}
 	}
 
+	/**
+	 * Handle the typing of a key
+	 */
 	public void keyTyped(KeyEvent e) {
 	}
 
+	/**
+	 * Handle the release of a key
+	 */
 	public void keyReleased(KeyEvent e) {
 		if (e.getKeyCode() != KeyEvent.VK_TAB) {
 			setDirection(Direction.NONE);
 		}
 	}
 
+	/**
+	 * Handle the press of a key
+	 */
 	public void keyPressed(KeyEvent e) {
-		System.out.println("KEY");
 		if (e.getKeyCode() == KeyEvent.VK_UP) {
-			System.out.println("UP");
 			setDirection(Direction.UP);
 		}
 		if (e.getKeyCode() == KeyEvent.VK_DOWN) {
-			System.out.println("DOWN");
 			setDirection(Direction.DOWN);
 		}
 		if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
-			System.out.println("LEFT");
 			setDirection(Direction.LEFT);
 		}
 		if (e.getKeyCode() == KeyEvent.VK_LEFT) {
-			System.out.println("RIGHT");
 			setDirection(Direction.RIGHT);
 		}
+	}
+
+	@Override
+	public boolean isConnected(Subject s) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 
 }

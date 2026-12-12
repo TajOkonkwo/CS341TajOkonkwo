@@ -4,7 +4,9 @@ import java.awt.Graphics;
 import java.util.List;
 import javax.swing.Icon;
 
-public abstract class GameObject {
+import observations.*;
+
+public abstract class GameObject implements Observer {
 	//EACH GAME OBJECT HAS AN X,Y LOCATION, VELOCITY, AND A DIRECTION
 
 	private int x;
@@ -75,8 +77,20 @@ public abstract class GameObject {
 		return imageList.get(currentImage);
 	}
 	
+	//IMPLEMENTED METHODS
+	public void observe(ObservationEvent e) {
+		
+	}
+	
 	//ABSTRACT METHODS
+	/**
+	 * Move across Canvas {@code c}
+	 * @param c
+	 */
 	public abstract void move(Canvas c);
+	/**
+	 * Update the image
+	 */
 	public abstract void setImage();
 
 }
