@@ -16,7 +16,8 @@ by Taj Okonkwo
     * D (Blue) - Free-Moving (stationary when not active)
 <br></br>
 * Use OOP principles of *encapsulation*, *abstraction*, *inheritence*, and *polymorphism*
-* Implement **observer and model-view-controller design patterns**
+* Implement **observer design pattern**
+* Implement **model-view-controller architecture pattern**
 
 ## Use Cases
 * Player of the game
