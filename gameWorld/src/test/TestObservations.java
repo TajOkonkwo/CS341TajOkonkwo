@@ -11,9 +11,11 @@ import org.junit.jupiter.api.Test;
 import observations.*;
 
 /**
- * Test all classes in the {@code observations} package to demonstrate observer design pattern
+ * JUnit test case to test all classes in the {@code observations} package and demonstrate observer design pattern
+ * <p>Comments, documentation, and code generated in part by GitHub Copilot</p>
  * 
  * @author Taj Okonkwo
+ * @version 1.0
  */
 class TestObservations {
 
@@ -101,7 +103,11 @@ class TestObservations {
 	 */
 	private static class TestSubject implements Subject {
 		
+		// Data Members
+		
 		private ArrayList<Observer> observers;
+		
+		// Constructors
 		
 		/**
 		 * Default constructor | create test subject
@@ -109,6 +115,8 @@ class TestObservations {
 		public TestSubject() {
 			observers = new ArrayList<>();
 		}
+		
+		// Implemented Methods
 
 		@Override
 		public void attach(Observer o) {
@@ -145,8 +153,12 @@ class TestObservations {
 	 */
 	private static class TestObserver implements Observer {
 		
+		// Data Members
+		
 		private ArrayList<String> observedEvents;
 		private ArrayList<Object> observedArgs;
+		
+		// Constructors
 		
 		/**
 		 * Default constructor | create test observer
@@ -155,39 +167,57 @@ class TestObservations {
 			observedEvents = new ArrayList<>();
 			observedArgs = new ArrayList<>();
 		}
+		
+		// Implemented Methods
 
 		@Override
 		public void observe(ObservationEvent e) {
 			observedEvents.add(e.getType());
 			observedArgs.addAll(e.getArgs().values());
 		}
+		
+		@Override
+		public boolean isConnected(Subject s) {
+			return s.isConnected(this);
+		}
 
+		// Getters and Setters
+
+		/**
+		 * Get the list of observed events
+		 * @return the list of observed events
+		 */
 		public ArrayList<String> getObservedEvents() {
 			return observedEvents;
 		}
 		
+		/**
+		 * Get the list of observed arguments
+		 * @return the list of observed arguments
+		 */
 		public ArrayList<Object> getObservedArgs() {
 			return observedArgs;
 		}
 		
+		/**
+		 * Reset the list of observed events and return the previous list
+		 * @return the previous list of observed events
+		 */
 		public ArrayList<String> resetObservedEvents() {
 			ArrayList<String> clone = (ArrayList<String>) observedEvents.clone();
 			observedEvents.clear();
 			return clone;
 		}
 		
+		/**
+		 * Reset the list of observed arguments and return the previous list
+		 * @return the previous list of observed arguments
+		 */
 		public ArrayList<Object> resetObservedArgs() {
 			ArrayList<Object> clone = (ArrayList<Object>) observedArgs.clone();
 			observedArgs.clear();
 			return clone;
 		}
-
-		@Override
-		public boolean isConnected(Subject s) {
-			return s.isConnected(this);
-		}
-		
-		
 	}
 	
 }

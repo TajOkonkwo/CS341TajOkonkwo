@@ -8,7 +8,16 @@ import javax.swing.ImageIcon;
 
 import observations.*;
 
+/**
+ * A game object that is stationary when inactive, but can be moved by the user in any direction when highlighted. The object will not move if it is blocked by the edge of the canvas.
+ * <p>Comments, documentation, and code generated in part by GitHub Copilot</p>
+ * 
+ * @author Taj Okonkwo
+ * @version 1.0
+ */
 public class Type_D_GameObject extends GameObject {
+	
+	// Constructors
 
 	/**
 	 * Explicit constructor - Instantiate the game object with an {@code x} and a {@code y}
@@ -27,17 +36,19 @@ public class Type_D_GameObject extends GameObject {
 
 	}
 	
+	// Implemented Methods
+	
 	public void observe(ObservationEvent e) {
 		// 1. Call the super method
 		super.observe(e);
 		
 		// 2. Change movement based on specific arrow
-		if (e.getType().equals("startMoving"))
+		if (e.getType().equals("startMoving") && e.getArgs().get("gameObject") == this)
 			setDirection((int) e.getArgs().get("key"));
 	}
 
 	public void move(Canvas c) {
-		if (isMoving()) {
+		if (isMovingByUser()) {
 			Icon icon = getCurrentImage();
 
 			int iconHeight = icon.getIconHeight();
@@ -45,7 +56,7 @@ public class Type_D_GameObject extends GameObject {
 			int canvasHeight = (int) c.getSize().getHeight();
 			int canvasWidth = (int) c.getSize().getWidth();
 
-			// MOVE BLUE GAME OBJECT
+			// Move with user input
 			switch (getDirection()) {
 			case Direction.UP:
 				setY(getY() - getVelocity());
@@ -81,7 +92,7 @@ public class Type_D_GameObject extends GameObject {
 	 * USED FOR ANIMATION
 	 */ 
 	public void setImage() {
-		if (isMoving()) {
+		if (isMovingByUser()) {
 			switch (getDirection()) {
 			case Direction.NONE:
 				break;

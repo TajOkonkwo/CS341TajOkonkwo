@@ -18,10 +18,16 @@ import observations.*;
 /**
  * The application body that contains each {@code GameObject} and draws them on the screen;
  * Acts as both an {@code Observer} to the {@code Controller} and a {@code Subject} to the {@code GameObjects}
+ * <p>Comments, documentation, and code generated in part by GitHub Copilot</p>
+ * 
  * @author Trish Cornez
  * @author Taj Okonkwo
+ * @version 1.0
  */
 public class Canvas extends JComponent implements Subject, Observer, ActionListener {
+	
+	// Data Members
+	
 	// DEFAULT SERIAL NUMBER
 	private static final long serialVersionUID = 1L;
 
@@ -31,6 +37,11 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 	private int highlighted = 0;
 	private HighlightRect rect;
 
+	// Constructors
+	
+	/**
+	 * Default constructor | Instantiate the canvas
+	 */
 	public Canvas() {
 		// TASK 1: CREATE A LIST OF CHARACTERS THAT WILL APPEAR ON THE CANVAS
 		gameObjectList = new LinkedList<GameObject>();
@@ -52,16 +63,21 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 
 	}
 	
+	// New Public Methods
+	
 	/**
-	 * Adds GameObjects to the List, which are later added to the Canvas
+	 * Adds {@code GameObjects} to the list, which are later added to the {@code Canvas}; also establishes observation connection, with {@code o} being an {@code Observer}
+	 * @param o the {@code GameObject} to add
 	 */
-	public synchronized void addGameObject(GameObject sprite) {
-		gameObjectList.add(sprite);
+	public synchronized void addGameObject(GameObject o) {
+		gameObjectList.add(o);
 	}
+	
+	// Getters & Setters
 
 	/**
 	 * Return the highlighted object
-	 * @return
+	 * @return the current highlighted {@code GameObject}
 	 */
 	public GameObject getHighlightedObject() {
 		return gameObjectList.get(highlighted);
@@ -69,7 +85,7 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 
 	/**
 	 * Return the list of game objects
-	 * @return
+	 * @return all {@code GameObjects}
 	 */
 	public List<GameObject> getGameObjects() {
 		return gameObjectList;
@@ -77,26 +93,29 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 	
 	/**
 	 * Get the highlighted rectangle
-	 * @return
+	 * @return the highlighted rectangle as a {@code HighlightRect}
 	 */
 	public HighlightRect getRect() {
 		return rect;
 	}
 
 	/**
-	 * 
-	 * @param rect
+	 * Assign a highlighted rectangle to the active {@code GameObject}
+	 * @param rect the {@code HighlightRect} to apply
 	 */
 	public void setRect(HighlightRect rect) {
 		this.rect = rect;
 	}
+	
+	// Implemented Methods
 
 	// ****************************************************
 	// Canvas must implement the inherited abstract method
 	// ActionListener.actionPerformed(ActionEvent)
 	
 	/**
-	 * Draws the GameObject graphic onto the Canvas
+	 * Draws graphics onto the Canvas; also draws the highlighted rectangle
+	 * @param g the {@code Graphics} to draw
 	 */
 	public synchronized void paint(Graphics g) {
 		// 1. Draw rectangle
@@ -113,6 +132,7 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 
 	/**
 	 * Perform game loop operations
+	 * @param e the {@code ActionEvent} received
 	 */
 	public synchronized void actionPerformed(ActionEvent e) {
 		for (GameObject gameObject : gameObjectList) {
@@ -170,6 +190,8 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 	public List<Observer> getObservers() {
 		throw new UnsupportedOperationException("Use getGameObjects() instead");
 	}
+	
+	// Private Methods
 
 	/**
 	 * Move the {@code GameObject} according to game loop (independent of user action)
@@ -185,6 +207,7 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 	 */
 	private void switchHighlightedObject() {
 		// 1. Increment the highlight value and evaluate mod gameObjectList.size()
+		GameObject oldHighlighted = getHighlightedObject();
 		highlighted = (highlighted + 1) % gameObjectList.size();
 		
 		// 2. Set the rectangle to follow the new object
@@ -192,7 +215,13 @@ public class Canvas extends JComponent implements Subject, Observer, ActionListe
 		
 		// 3. Send an event to highlight the new object
 		HashMap<String, Object> args = new HashMap<>();
+		args.put("gameObject", getHighlightedObject());
 		send(new ObservationEvent("becomeHighlighted", args));
+		
+		// 4. Send an event to remove the highlighted status from the old object
+		HashMap<String, Object> args2 = new HashMap<>();
+		args2.put("gameObject", oldHighlighted);
+		send(new ObservationEvent("becomeDeHighlighted", args2));
 		
 		System.out.println("DEBUG: Changed highlighted object to " + highlighted);
 	}

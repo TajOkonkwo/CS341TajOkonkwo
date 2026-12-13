@@ -12,12 +12,18 @@ import observations.*;
 
 /**
  * Manages all user input; serves as a {@code Subject} to a {@code Canvas}
+ * <p>Comments, documentation, and code generated in part by GitHub Copilot</p>
  * 
  * @author Taj Okonkwo
+ * @version 1.0
  */
 public class Controller implements Subject, ActionListener, KeyListener {
 	
+	// Data Members
+	
 	private Canvas canvasObserver; // The only observer for the controller
+	
+	// Constructors
 	
 	/**
 	 * Explicit constructor | create the controller with a {@code Canvas} as its observer
@@ -26,6 +32,8 @@ public class Controller implements Subject, ActionListener, KeyListener {
 	public Controller(Canvas canvasObserver) {
 		attach(canvasObserver);
 	}
+	
+	// Implemented Methods
 
 	@Override
 	public void attach(Observer o) {

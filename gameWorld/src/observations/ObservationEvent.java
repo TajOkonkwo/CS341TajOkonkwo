@@ -4,18 +4,23 @@ import java.util.HashMap;
 
 /**
  * An event to be observed by an {@code Observer}
+ * <p>Comments, documentation, and code generated in part by GitHub Copilot</p>
  * 
  * @author Taj Okonkwo
+ * @version 1.0
  */
 public class ObservationEvent {
 
+	// Data Members
+	
 	private String type;
 	private HashMap<String, Object> args;
 	
+	// Constructors
+	
 	/**
 	 * Explicit constructor | Create an event with a {@code type} but with no arguments
-	 * @param type
-	 * @param args
+	 * @param type the observation type; This is used as a unique identifier for all {@code ObservationEvents}
 	 */
 	public ObservationEvent(String type) {
 		super();
@@ -25,8 +30,8 @@ public class ObservationEvent {
 	
 	/**
 	 * Explicit constructor | Create an event with a {@code type} and a set of arguments {@code args}
-	 * @param type
-	 * @param args
+	 * @param type the observation type; This is used as a unique identifier for all {@code ObservationEvents}
+	 * @param args arguments to be passed into the event (key - name; value - arg value)
 	 */
 	public ObservationEvent(String type, HashMap<String, Object> args) {
 		super();
@@ -34,6 +39,8 @@ public class ObservationEvent {
 		this.args = args;
 	}
 
+	// Getters & Setters
+	
 	/**
 	 * Get the event type
 	 * @return the event type
