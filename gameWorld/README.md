@@ -16,7 +16,7 @@
 
 # Use Cases
 * Player of the game
-    * Uses arrow buttons to move object
+    * Uses arrow buttons or WASD to move object
         * Tests:
         * Whether the object will stay contained in the boundary
         * Whether the outlined object will have its red outline follow the object
