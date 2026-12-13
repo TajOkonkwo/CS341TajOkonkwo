@@ -1,4 +1,8 @@
 # Game World
+by Taj Okonkwo
+* Parts of code adapted from Trish Cornez
+* Comments, documentation, and code generated in part by GitHub Copilot
+
 ## Goals
 * A simple Swing game for controling four moving objects
 
