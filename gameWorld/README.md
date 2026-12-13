@@ -18,7 +18,7 @@ by Taj Okonkwo
 * Use OOP principles of *encapsulation*, *abstraction*, *inheritence*, and *polymorphism*
 * Implement **observer and model-view-controller design patterns**
 
-# Use Cases
+## Use Cases
 * Player of the game
     * Uses arrow buttons or WASD to move object
         * Tests:
